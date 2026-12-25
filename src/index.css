@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+:root {
+  --bg: 248 250 252;
+  --surface: 255 255 255;
+  --surface-muted: 241 245 249;
+  --fg: 15 23 42;
+  --fg-muted: 71 85 105;
+  --border: 226 232 240;
+  /* Single calm accent: Steel Blue */
+  --accent: 15 76 129;
+  --accent-hover: 12 62 106;
+  --accent-fg: 255 255 255;
+  --accent-soft: 224 242 254;
+  --accent-soft-fg: 12 74 110;
+  --danger: 185 28 28;
+  --danger-soft: 254 242 242;
+  --success: 21 128 61;
+  --success-soft: 240 253 244;
+  --warning: 161 98 7;
+  --warning-soft: 254 252 232;
+}
+
+@layer base {
+  * {
+    border-color: rgb(var(--border));
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    color-scheme: light;
+  }
+
+  body {
+    background-color: rgb(var(--bg));
+    color: rgb(var(--fg));
+    font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Roboto", "Noto Sans", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: hidden;
+    overscroll-behavior-y: contain;
+  }
+
+  button,
+  a,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Safe area bottom padding for iPhone PWA home indicator */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.mb-mobile-nav {
+  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 1024px) {
+  .mb-mobile-nav {
+    padding-bottom: 2rem;
+  }
+}
